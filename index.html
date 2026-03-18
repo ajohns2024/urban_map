@@ -1,0 +1,158 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>\
+  <title>Missing and Murdered Map</title>\
+  <style>\
+    body \{\
+      font-family: Georgia, serif;\
+      background-color: #1e1e1e;\
+      color: #e0e0e0;\
+      margin: 0;\
+      padding: 0;\
+      text-align: center;\
+      height: 100vh;\
+    \}\
+\
+    .spacer \{\
+      height: 20px;\
+    \}\
+\
+    #map \{\
+      width: 100%;\
+      height: calc(100vh - 20px);\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <div class="spacer"></div>\
+  <div id="map"></div>\
+\
+  <script>\
+    let map;\
+    let caseMarkers = [];\
+\
+    function initMap() \{\
+      const mapStyles = [\
+        \{ elementType: "geometry", stylers: [\{ color: "#1e1e1e" \}] \},\
+        \{ elementType: "labels.icon", stylers: [\{ visibility: "off" \}] \},\
+        \{ elementType: "labels.text.fill", stylers: [\{ color: "#aaaaaa" \}] \},\
+        \{ elementType: "labels.text.stroke", stylers: [\{ color: "#1e1e1e" \}] \},\
+        \{ featureType: "administrative", elementType: "geometry", stylers: [\{ color: "#2b2b2b" \}] \},\
+        \{ featureType: "poi", stylers: [\{ visibility: "off" \}] \},\
+        \{ featureType: "road", elementType: "geometry", stylers: [\{ color: "#2c2c2c" \}] \},\
+        \{ featureType: "road", elementType: "labels.text.fill", stylers: [\{ color: "#bbbbbb" \}] \},\
+        \{ featureType: "road", elementType: "labels.text.stroke", stylers: [\{ color: "#1e1e1e" \}] \},\
+        \{ featureType: "transit", stylers: [\{ visibility: "off" \}] \},\
+        \{ featureType: "water", elementType: "geometry", stylers: [\{ color: "#111111" \}] \},\
+        \{ featureType: "water", elementType: "labels.text.fill", stylers: [\{ color: "#555555" \}] \}\
+      ];\
+\
+      map = new google.maps.Map(document.getElementById("map"), \{\
+        zoom: 12,\
+        center: \{ lat: 38.86, lng: -76.97 \},\
+        mapTypeId: "terrain",\
+        styles: mapStyles\
+      \});\
+\
+      addCaseMarkers();\
+    \}\
+\
+    function addCaseMarkers() \{\
+      caseData.forEach(data => \{\
+        const marker = new google.maps.Marker(\{\
+          position: \{ lat: data.lat, lng: data.lng \},\
+          map: map,\
+          title: data.name,\
+          icon: \{\
+            url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`\
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48">\
+                <path fill="#8B0000" d="M16 0C7.16 0 0 7.16 0 16c0 11.6 16 32 16 32s16-20.4 16-32C32 7.16 24.84 0 16 0zm0 24a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>\
+              </svg>`),\
+            scaledSize: new google.maps.Size(30, 45)\
+          \}\
+        \});\
+\
+        const infoWindow = new google.maps.InfoWindow(\{\
+          content: `\
+            <div style="max-width: 250px; font-family: Georgia, serif; padding: 10px; background: #2c2c2c; color: #ffffff;">\
+              <h3 style="margin-bottom: 5px; font-size: 16px;">$\{data.name\}</h3>\
+              <p style="margin: 5px 0;"><strong>\uc0\u55357 \u56525  Address:</strong> $\{data.address\}</p>\
+              <p style="margin: 5px 0;"><strong>\uc0\u55357 \u56590  Case Type:</strong> $\{data.type\}</p>\
+              $\{data.details ? `<p style="margin: 5px 0;"><strong>\uc0\u55357 \u56541  Details:</strong> $\{data.details\}</p>` : ""\}\
+            </div>`\
+        \});\
+\
+        marker.addListener("click", () => \{\
+          infoWindow.open(map, marker);\
+        \});\
+\
+        caseMarkers.push(marker);\
+      \});\
+    \}\
+\
+    const caseData = [\
+      \{ name: "Hattie Yvonne Jackson", address: "U.S. Park Police District Station at 5701 Beach Drive Northwest.", lat: 38.964, lng: -77.053, type: "Missing Person" \},\
+      \{ name: "Eileen Marie Robinson", address: "500 block of Columbia Rd, Northwest.", lat: 38.9271, lng: -77.023, type: "Missing Person" \},\
+      \{ name: "Pamela J Butler", address: "5800 block of 4th Street, Northwest.", lat: 38.96, lng: -77.016, type: "Missing Person" \},\
+      \{ name: "Yolanda Evette Baker", address: "400 block of 44th Street, Northeast.", lat: 38.8951981, lng: -76.9394338, type: "Missing Person" \},\
+      \{ name: "Gwendolyn Carswell", address: "2600 Block of 18th Street, Northeast.", lat: 38.9237125, lng: -76.9789451, type: "Missing Person" \},\
+      \{ name: "April Nicole Williams", address: "Washington, D.C.", lat: 38.89511, lng: -77.03637, type: "Missing Person", details: "See NamUS entry: https://www.namus.gov/MissingPersons/Southeastarch#/results" \},\
+      \{ name: "Donna Marie Crudup", address: "Washington, D.C. District of Columbia.", lat: 38.89511, lng: -77.03637, type: "Missing Person" \},\
+      \{ name: "Gail Flori Butler", address: "2700 block of Bruce Place, Southeast.", lat: 38.8765, lng: -76.9718, type: "Missing Person" \},\
+      \{ name: "Barbara Jean Dreher", address: "30th St, Southeast", lat: 38.86524902369388, lng: -76.96478605279154, type: "Missing Person" \},\
+      \{ name: "Aminta Lynn Cook", address: "Southeast, Washington DC", lat: 38.862, lng: -76.9577, type: "Missing Person" \},\
+      \{ name: "Latisha Frazier", address: "Washington, District of Columbia 20020, Southeast", lat: 38.862, lng: -76.9578, type: "Murdered" \},\
+      \{ name: "Unique RaQuel-Leona Harris", address: "2400 block of Hartford Street, Southeast", lat: 38.85466354039743, lng: -76.97220101969835, type: "Missing Person" \},\
+      \{ name: "Relisha Rudd", address: "1900 block of Massachusetts Avenue, Southeast", lat: 38.88404869046957, lng: -76.97398602971093, type: "Missing Person" \},\
+      \{ name: "Dayonna Davis", address: "2700 block of Minestota Avenue, Southeast", lat: 38.874843676909656, lng: -76.96882814177611, type: "Missing Person" \},\
+      \{ name: "Brenda Harrell", address: "2800 block of Texas Avenue, Southeast", lat: 38.867983017103356, lng: -76.96760632502838, type: "Missing Person" \},\
+      \{ name: "Zamyrah Radcliff", address: "800 block of Kentucky Ave, Southeast", lat: 38.88022463602317, lng: -76.98188044139314, type: "Missing Person" \},\
+      \{ name: "Dakota Dixon", address: "200 Block of I St, Southeast", lat: 38.880160952237105, lng: -77.00304374107291, type: "Missing Person" \},\
+      \{ name: "Honesty Rice", address: "2600 block of Sheridan Road, Southeast", lat: 38.859151585076575, lng: -76.99315108367628, type: "Missing Person" \},\
+      \{ name: "Daja Edwards", address: "1600 block of Good Hope Road, Southeast", lat: 38.8657120042042, lng: -76.97872132032626, type: "Missing Person" \},\
+      \{ name: "Chyna Danielle Crawford", address: "1400 block of Independent Ave, Southeast", lat: 38.887615221324374, lng: -76.98524929592013, type: "Missing Person" \},\
+      \{ name: "Christyonna Keys", address: "1200 block of Southeast D.C., 20003", lat: 38.87646638676308, lng: -77.00865970674654, type: "Missing Person" \},\
+      \{ name: "London Watson", address: "3000 block Stanton Road Southeast", lat: 38.85448338609602, lng: -76.98511853823021, type: "Missing Person" \},\
+      \{ name: "Aamerica Phillips", address: "3001 block Stanton Road Southeast", lat: 38.85345205920217, lng: -76.98321618148599, type: "Missing Person" \},\
+      \{ name: "Jazmyne Simmons", address: "2600 block of Douglas Road SE", lat: 38.85630370684417, lng: -76.98898829528692, type: "Missing Person" \},\
+      \{ name: "Tyonna Dyas", address: "2800 Block of Gainesville Street Southeast, D.C", lat: 38.85530054610364, lng: -76.96912677791092, type: "Missing Person" \},\
+      \{ name: "Jariyah Brown", address: "1800 block of C Street, SE", lat: 38.885956617274786, lng: -76.97891120184944, type: "Missing Person" \},\
+      \{ name: "Unidentified Person", address: "Washington, District of Columbia 20003, Southeast", lat: 38.885, lng: -76.98, type: "Unidentified Person", details: "Inventory of Remains: Head not recovered; Torso not recovered; One or more limbs not recovered; One or both hands not recovered. Condition of Remains: Not recognizable - Partial skeletal parts only" \},\
+      \{ name: "Unidentified Person", address: "Washington, District of Columbia 20003, Southeast", lat: 38.885, lng: -76.99, type: "Unidentified Person", details: "The decedent was recovered from the Anacostia River." \},\
+      \{ name: "Unidentified Person", address: "4687 Benning Road, Southeast, 20019", lat: 38.88433546205224, lng: -76.93544173300359, type: "Unidentified Person", details: "The infant was found in a decomposed condition in the wooded area rear of 4687 Benning Road SE wrapped in a brown paper bag with a white plastic bag with fluids beside the body." \},\
+      \{ name: "Unidentified Person", address: "3300 block of 6th street, SE, Washington DC, 20032", lat: 38.840022575772416, lng: -76.99819619067875, type: "Unidentified Person", details: "Found off a foot path in a wooded area behind residences located in the 3300 block of 6th street, SE. Washington DC." \},\
+      \{ name: "Judith Ann Rhodes", address: "17th Street and Columbia Road, Northwest", lat: 41.87484, lng: -73.126763, type: "Missing" \},\
+      \{ name: "Olga Akiniyi Ooro", address: "Washington, District of Columbia 20001, Northwest", lat: 41.87484, lng: -73.126763, type: "Murdered" \},\
+      \{ name: "Egypt Dixon", address: "1400 block of Fairmont Street, Northwest", lat: 32.135396, lng: -85.721248, type: "Missing Person" \},\
+      \{ name: "Rickai Lindsey", address: "3000 block, 4th St. Northwest", lat: 35.687717, lng: -85.75267, type: "Missing Person" \},\
+      \{ name: "Zarah Jones", address: "Unit block of Van Buren St, Northwest", lat: 41.491016, lng: -73.052965, type: "Missing Person" \},\
+      \{ name: "Daziya Haskel", address: "6700 block of 14th St, Northwest", lat: 38.9044299542491, lng: -77.0183555, type: "Missing Person" \},\
+      \{ name: "Mi'Angel Thompson", address: "400 block of L Street, Northwest", lat: 38.90440910982924, lng: -77.01827503373273, type: "Missing Person" \},\
+      \{ name: "Teresa Ylonda Young", address: "North Capitol and Florida Avenue Northeast, park area", lat: 38.913733739552704, lng: -77.00950771938793, type: "Missing Person" \},\
+      \{ name: "Latrice Nashon Nelson", address: "600 block of Edgewood Street, Northeast", lat: 38.924183003217344, lng: -76.99843793558216, type: "Missing Person" \},\
+      \{ name: "Aliss Avila-Torres", address: "300 block of Taylor Street, Northeast", lat: 38.941481791776646, lng: -77.00269827976035, type: "Missing Person" \},\
+      \{ name: "Titiania Callaham", address: "5100 block of Nannie Helen Burroughs Ave, Northeast", lat: 38.898953971272526, lng: -76.92716840674653, type: "Missing Person" \},\
+      \{ name: "Lisa Thompson", address: "700 block of Maryland Avenue, Northeast", lat: 38.8952992281516, lng: -76.99579597976035, type: "Missing Person" \},\
+      \{ name: "Laniya Samuels", address: "700 block of 55th St, Northeast", lat: 38.898584470625934, lng: -76.92182816256836, type: "Missing Person" \},\
+      \{ name: "Jaala Amina Barber", address: "3500 block of Jay Street, Northeast", lat: 38.90642184370125, lng: -76.94947715092472, type: "Missing Person" \},\
+      \{ name: "Kashonda Coles", address: "300 block of Galloway St, Northeast", lat: 38.95289320999715, lng: -77.00350458955457, type: "Missing Person" \},\
+      \{ name: "Unidentified Person", address: "Washington, District of Columbia 20018, Northeast, D.C.", lat: 38.929213739254585, lng: -76.9778633428218, type: "Unidentified Person", details: "Neonate Black female found by passerby wrapped in a towel in front of a private residence." \},\
+      \{ name: "Unidentified Person", address: "3200 block of Benning Road NE, Washington, District of Columbia 20019, Northeast, D.C.", lat: 38.89729767433293, lng: -76.96032349325345, type: "Unidentified Person", details: "Skeletal elements recovered from the bank of an estuary off the Anacostia River at approximately the 3200 block of Benning Road NE." \},\
+      \{ name: "Unidentified Person", address: "Washington, District of Columbia 20019, Northeast", lat: 38.89218165432243, lng: -76.95489061070668, type: "Unidentified Person", details: "The decedent was found by a US Park Police officer after he unlocked a barricade leading to the Ridge Picnic area. She was found approximately 25 yards from Fort Dupont Drive SE on the ground beside an asphalt paved road." \},\
+      \{ name: "Unidentified Person", address: "900 Brentwood Rd NE, Washington, DC 20090", lat: 38.91792816244754, lng: -76.99522009325347, type: "Unidentified Person", details: "Found at 900 Brentwood Road." \},\
+      \{ name: "Peyton Jackson", address: "1000 block of 16th Street, Northeast", lat: 38.90323665722315, lng: -76.98259017976034, type: "Missing Person" \}\
+    ];\
+  </script>\
+\
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCB3KQb-F8-NcI5dxpSHLfdjE2sp2c1BTs&libraries=visualization&callback=initMap"></script>\
+</body>\
+</html>}
